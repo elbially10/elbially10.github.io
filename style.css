@@ -25,3 +25,17 @@ select { min-height:38px; padding:5px 10px; border:1px solid #328bdf; border-rad
 .site-credit { position:fixed; z-index:20; left:0; right:0; bottom:0; padding:13px 12px; border-top:1px solid rgba(68,157,255,.55); background:linear-gradient(90deg,rgba(1,8,24,.94),rgba(3,35,83,.93),rgba(1,8,24,.94)); color:#d6eaff; font-size:22px; font-weight:600; letter-spacing:.5px; text-shadow:0 2px 8px #000; box-shadow:0 -5px 24px rgba(0,0,0,.25); }
 .site-credit strong { color:#fff; text-shadow:0 0 12px #168cff; }
 @media(max-width:700px) { body { padding:14px 10px 78px; background-attachment:scroll; } .home-menu { margin-top:18px; padding:14px 8px; } .home-menu .btn,.btn { width:92%; max-width:420px; min-width:0; } h1 { font-size:20px; } .site-credit { font-size:18px; } }
+
+/* --- added: entrance animation, badge, last-updated, FAQ --- */
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+.site-header, .home-menu, .faq { animation: fadeUp .6s ease both; }
+.home-menu .btn { animation: fadeUp .5s ease both; }
+.home-menu .btn:nth-child(1){animation-delay:.05s} .home-menu .btn:nth-child(2){animation-delay:.1s} .home-menu .btn:nth-child(3){animation-delay:.15s} .home-menu .btn:nth-child(4){animation-delay:.2s} .home-menu .btn:nth-child(5){animation-delay:.25s} .home-menu .btn:nth-child(6){animation-delay:.3s} .home-menu .btn:nth-child(7){animation-delay:.35s}
+.last-updated { color:#9fd0ff; font-size:12px; letter-spacing:.3px; margin-top:6px; opacity:.85; }
+.badge { display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px; background:#0f9d58; color:#eaffef; font-size:11px; font-weight:800; letter-spacing:.4px; vertical-align:middle; box-shadow:0 0 10px rgba(15,157,88,.6); }
+.faq { width:94%; max-width:940px; margin:0 auto 110px; padding:22px 26px; border:1px solid rgba(90,169,255,.3); border-radius:18px; background:rgba(1,12,34,.4); text-align:right; direction:rtl; }
+.faq h2 { font-size:18px; color:#eaf5ff; margin:0 0 12px; text-align:center; }
+.faq details { margin:8px 0; padding:10px 14px; border-radius:10px; background:rgba(255,255,255,.04); border:1px solid rgba(90,169,255,.18); }
+.faq summary { cursor:pointer; font-weight:700; color:#bfe1ff; }
+.faq p { color:#d4e8ff; font-size:14px; line-height:1.6; margin:8px 0 2px; }
+@media(max-width:700px){ .faq { padding:14px 16px; } }
