@@ -1,37 +1,212 @@
 <!DOCTYPE html>
-<html><head>
-<title>PS4 Exploit Host by Mahmoud Elbialy</title>
-<link rel="stylesheet" href="style.css">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS4 Exploit Host</title>
+<link rel="stylesheet" href="home.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body class="home-page">
-<header class="site-header"><div class="eyebrow">PLAYSTATION 4 • EXPLOIT HOST</div><h1 id="msgs" class="page-title">PS4 Exploit Host by Mahmoud Elbialy</h1><p class="site-subtitle">Choose your firmware to continue</p><p class="last-updated">Last updated: December 2026 — GoldHEN 2.4b18.14</p></header>
-<main id="menu" class="home-menu">
-<button class="btn btn-multi" onmouseover="msgs.innerHTML='PS4 GoldHEN Host for 5.05 and 7.00 to 14.02 FW - (Auto Exploit Selection)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by Mahmoud Elbialy'" onclick="location.replace('g2all/index.html')">GoldHEN Multi FW <span class="badge">Recommended</span></button>
-<button class="btn" onmouseover="msgs.innerHTML='PS4 5.05 FW Host v2.5'" onmouseout="msgs.innerHTML='PS4 Exploit Host by Mahmoud Elbialy'" onclick="location.replace('505/index.html')">5.05 FW v2.5</button>
-<a href="672goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW GoldHEN Host'" onmouseout="msgs.innerHTML='PS4 Exploit Host by Mahmoud Elbialy'">6.72 FW GoldHEN</button></a>
-<a href="672/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW Host v3.0'" onmouseout="msgs.innerHTML='PS4 Exploit Host by Mahmoud Elbialy'">6.72 FW v3.0</button></a>
-<a href="900goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW GoldHEN Host'" onmouseout="msgs.innerHTML='PS4 Exploit Host by Mahmoud Elbialy'">9.00 FW GoldHEN</button></a>
-<a href="900v3/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW Host v3.0'" onmouseout="msgs.innerHTML='PS4 Exploit Host by Mahmoud Elbialy'">9.00 FW v3.0</button></a>
-<button class="btn btn-secondary" onmouseover="msgs.innerHTML='Restore a Host to User’s Guide without using DNS'" onmouseout="msgs.innerHTML='PS4 Exploit Host by Mahmoud Elbialy'" onclick="location.replace('restore/index.html')">Restore Host</button>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="eyebrow"><span class="dot"></span>PLAYSTATION 4 &bull; EXPLOIT HOST<span class="dot"></span></div>
+  <h1 id="msgs" class="title">PS4 Exploit Host</h1>
+  <p class="subtitle">Choose your firmware to continue</p>
+  <p class="updated">Last updated: December 2026 &mdash; GoldHEN 2.4b18.14</p>
+</header>
+
+<main id="menu" class="panel">
+  <a class="fw fw-main" href="g2all/index.html" data-msg="PS4 GoldHEN Host for 5.05 and 7.00 to 14.02 FW - (Auto Exploit Selection)">
+    <span class="fw-ico">&#9733;</span><span class="fw-txt">GoldHEN Multi FW</span><span class="badge">Recommended</span>
+  </a>
+  <a class="fw" href="505/index.html" data-msg="PS4 5.05 FW Host v2.5"><span class="fw-ico sym-tri">&#9651;</span><span class="fw-txt">5.05 FW v2.5</span></a>
+  <a class="fw" href="672goldhen/index.html" data-msg="PS4 6.72 FW GoldHEN Host"><span class="fw-ico sym-cir">&#9675;</span><span class="fw-txt">6.72 FW GoldHEN</span></a>
+  <a class="fw" href="672/index.html" data-msg="PS4 6.72 FW Host v3.0"><span class="fw-ico sym-x">&#10005;</span><span class="fw-txt">6.72 FW v3.0</span></a>
+  <a class="fw" href="900goldhen/index.html" data-msg="PS4 9.00 FW GoldHEN Host"><span class="fw-ico sym-sq">&#9633;</span><span class="fw-txt">9.00 FW GoldHEN</span></a>
+  <a class="fw" href="900v3/index.html" data-msg="PS4 9.00 FW Host v3.0"><span class="fw-ico sym-tri">&#9651;</span><span class="fw-txt">9.00 FW v3.0</span></a>
+  <a class="fw fw-sec" href="restore/index.html" data-msg="Restore a Host to User&rsquo;s Guide without using DNS"><span class="fw-ico">&#8635;</span><span class="fw-txt">Restore Host</span></a>
 </main>
 
 <section class="faq">
-<h2>Quick Guide</h2>
-<details>
-<summary>إزاي أستخدم الموقع ده؟</summary>
-<p>افتح الرابط من على متصفح الـ PS4، اختار الزرار اللي يناسب فيرموير جهازك، واستنى الكاش يتثبت لحد ما يقولك "Cache Installed Successfully". بعدين اقفل المتصفح وافتحه تاني.</p>
-</details>
-<details>
-<summary>أنا مش عارف الفيرموير بتاع جهازي، أعمل ايه؟</summary>
-<p>من إعدادات الـ PS4: Settings &gt; System &gt; System Information، هتلاقي رقم الفيرموير مكتوب هناك.</p>
-</details>
-<details>
-<summary>طالعلي "Error Installing Cache"، أعمل ايه؟</summary>
-<p>اقفل المتصفح تمامًا من زرار PS بعد ما تمسح بيانات المتصفح (Settings &gt; Application Saved Data Management &gt; Saved Data in System Storage &gt; Web Browser)، وجرب تاني.</p>
-</details>
+  <h2>Quick Guide</h2>
+  <details>
+    <summary>إزاي أستخدم الموقع ده؟</summary>
+    <p>افتح الرابط من على متصفح الـ PS4، اختار الزرار اللي يناسب فيرموير جهازك، واستنى الكاش يتثبت لحد ما يقولك "Cache Installed Successfully". بعدين اقفل المتصفح وافتحه تاني.</p>
+  </details>
+  <details>
+    <summary>أنا مش عارف الفيرموير بتاع جهازي، أعمل ايه؟</summary>
+    <p>من إعدادات الـ PS4: Settings &gt; System &gt; System Information، هتلاقي رقم الفيرموير مكتوب هناك.</p>
+  </details>
+  <details>
+    <summary>طالعلي "Error Installing Cache"، أعمل ايه؟</summary>
+    <p>اقفل المتصفح تمامًا من زرار PS بعد ما تمسح بيانات المتصفح (Settings &gt; Application Saved Data Management &gt; Saved Data in System Storage &gt; Web Browser)، وجرب تاني.</p>
+  </details>
 </section>
 
-<footer class="site-credit">Designed by <strong>Mahmoud Elbialy</strong></footer>
+<footer class="foot">
+  <div class="foot-line"></div>
+  <div class="credit">Designed by <strong>Mahmoud Elbialy</strong></div>
+  <div class="contact-title">Contact me</div>
+  <div class="pills">
+    <a class="pill pill-wa" href="https://wa.me/201063468432" target="_blank" rel="noopener">
+      <span class="pill-ico">
+        <svg viewBox="0 0 32 32" width="28" height="28"><path fill="#fff" d="M16 3C8.8 3 3 8.8 3 16c0 2.4.7 4.7 1.9 6.7L3 29l6.5-1.7c1.9 1.1 4.1 1.7 6.5 1.7 7.2 0 13-5.8 13-13S23.200 3 16 3z"/><path fill="#25d366" d="M22.400 19.300c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.2-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7.100-.1.300-.4.500-.6.200-.2.200-.3.300-.5.100-.2.100-.4 0-.6-.1-.2-.7-1.800-1-2.400-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.400 5.400 4.700 3.200 1.300 3.200.9 3.800.8.600-.1 1.900-.8 2.200-1.500.3-.7.300-1.400.2-1.500-.1-.1-.3-.2-.6-.3z"/></svg>
+      </span>
+      <span class="pill-txt"><small>WhatsApp</small><b dir="ltr">01063468432</b></span>
+    </a>
+    <a class="pill pill-fb" href="https://www.facebook.com/mhmod.elbialy" target="_blank" rel="noopener">
+      <span class="pill-ico">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#fff" d="M14 8h3V4h-3c-2.800 0-4.500 1.800-4.500 4.600V11H7v4h2.500v7h4v-7H16l.5-4h-3V9c0-.6.4-1 1-1z"/></svg>
+      </span>
+      <span class="pill-txt"><small>Facebook</small><b>Mahmoud Elbialy</b></span>
+    </a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var msgs = document.getElementById('msgs');
+  var DEFAULT = 'PS4 Exploit Host';
+  var links = document.querySelectorAll('.fw');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var set = function () { msgs.innerHTML = a.getAttribute('data-msg'); };
+      var reset = function () { msgs.innerHTML = DEFAULT; };
+      a.addEventListener('mouseover', set, false);
+      a.addEventListener('focus', set, false);
+      a.addEventListener('mouseout', reset, false);
+      a.addEventListener('blur', reset, false);
+    })(links[i]);
+  }
+
+  /* ---------- animated PlayStation background (ES5, light on old WebKit) ---------- */
+  var cv = document.getElementById('fx');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, t0 = 0, running = true;
+  var raf = window.requestAnimationFrame || window.webkitRequestAnimationFrame ||
+            function (f) { return setTimeout(function () { f(new Date().getTime()); }, 33); };
+
+  var small = (window.innerWidth || 1000) < 700;
+  var COLORS = ['#4fe0a8', '#ff5d73', '#5fb0ff', '#ff94d4'];   /* triangle, circle, cross, square */
+  var syms = [], dust = [], streaks = [];
+  var NS = small ? 9 : 16, ND = small ? 34 : 70, NK = 3;
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  function resize() {
+    W = window.innerWidth || document.documentElement.clientWidth;
+    H = window.innerHeight || document.documentElement.clientHeight;
+    cv.width = W; cv.height = H;
+  }
+
+  function mkSym(initial) {
+    return { k: Math.floor(Math.random() * 4), x: rnd(0, W), y: initial ? rnd(0, H) : H + 60,
+             s: rnd(14, 34), vy: rnd(10, 26), vx: rnd(-6, 6), r: rnd(0, 6.28), vr: rnd(-.5, .5),
+             a: rnd(.14, .34), ph: rnd(0, 6.28) };
+  }
+  function mkDust(initial) {
+    return { x: rnd(0, W), y: initial ? rnd(0, H) : H + 5, r: rnd(.6, 2.2), vy: rnd(8, 34),
+             vx: rnd(-5, 5), a: rnd(.2, .7), ph: rnd(0, 6.28) };
+  }
+  function mkStreak() {
+    return { x: rnd(-W, 0), y: rnd(0, H * .8), len: rnd(180, 420), v: rnd(380, 720), a: rnd(.18, .4), wait: rnd(0, 6) };
+  }
+
+  function drawSym(s, tt) {
+    var c = COLORS[s.k], pulse = .75 + .25 * Math.sin(tt * 1.4 + s.ph);
+    ctx.save();
+    ctx.translate(s.x, s.y); ctx.rotate(s.r);
+    ctx.globalAlpha = s.a * pulse;
+    ctx.strokeStyle = c; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.shadowColor = c; ctx.shadowBlur = 14;
+    var r = s.s;
+    ctx.beginPath();
+    if (s.k === 0) {                         /* triangle */
+      ctx.moveTo(0, -r); ctx.lineTo(r * .9, r * .7); ctx.lineTo(-r * .9, r * .7); ctx.closePath();
+    } else if (s.k === 1) {                  /* circle */
+      ctx.arc(0, 0, r * .85, 0, 6.2832, false);
+    } else if (s.k === 2) {                  /* cross */
+      ctx.moveTo(-r * .8, -r * .8); ctx.lineTo(r * .8, r * .8);
+      ctx.moveTo(r * .8, -r * .8); ctx.lineTo(-r * .8, r * .8);
+    } else {                                 /* square */
+      ctx.rect(-r * .75, -r * .75, r * 1.5, r * 1.5);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function frame(now) {
+    if (!running) return;
+    if (!t0) t0 = now;
+    var tt = (now - t0) / 1000, dt = Math.min(.05, (now - (frame.last || now)) / 1000);
+    frame.last = now;
+    var i, s, d, k;
+    ctx.clearRect(0, 0, W, H);
+
+    /* breathing blue glow behind the console (left) and on the right wave */
+    var g1 = .10 + .06 * Math.sin(tt * .9);
+    var gr = ctx.createRadialGradient(W * .18, H * .45, 10, W * .18, H * .45, Math.max(W, H) * .45);
+    gr.addColorStop(0, 'rgba(30,110,255,' + (g1 * 2) + ')'); gr.addColorStop(1, 'rgba(30,110,255,0)');
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+    var g2 = .08 + .05 * Math.sin(tt * 1.2 + 2);
+    var gr2 = ctx.createRadialGradient(W * .85, H * .25, 10, W * .85, H * .25, Math.max(W, H) * .35);
+    gr2.addColorStop(0, 'rgba(90,170,255,' + (g2 * 2) + ')'); gr2.addColorStop(1, 'rgba(90,170,255,0)');
+    ctx.fillStyle = gr2; ctx.fillRect(0, 0, W, H);
+
+    /* light streaks (like the glowing waves in the artwork) */
+    for (i = 0; i < streaks.length; i++) {
+      k = streaks[i];
+      if (k.wait > 0) { k.wait -= dt; continue; }
+      k.x += k.v * dt; k.y -= k.v * .12 * dt;
+      var lg = ctx.createLinearGradient(k.x - k.len, k.y + k.len * .12, k.x, k.y);
+      lg.addColorStop(0, 'rgba(120,190,255,0)'); lg.addColorStop(1, 'rgba(170,215,255,' + k.a + ')');
+      ctx.strokeStyle = lg; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.moveTo(k.x - k.len, k.y + k.len * .12); ctx.lineTo(k.x, k.y); ctx.stroke();
+      if (k.x - k.len > W) { streaks[i] = mkStreak(); streaks[i].x = -rnd(50, 300); streaks[i].wait = rnd(2, 7); }
+    }
+
+    /* rising dust / embers */
+    for (i = 0; i < dust.length; i++) {
+      d = dust[i];
+      d.y -= d.vy * dt; d.x += (d.vx + Math.sin(tt + d.ph) * 6) * dt;
+      if (d.y < -6) { dust[i] = mkDust(false); continue; }
+      ctx.globalAlpha = d.a * (.6 + .4 * Math.sin(tt * 2 + d.ph));
+      ctx.fillStyle = '#9fd0ff';
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.2832, false); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    /* floating PlayStation symbols */
+    for (i = 0; i < syms.length; i++) {
+      s = syms[i];
+      s.y -= s.vy * dt; s.x += s.vx * dt; s.r += s.vr * dt;
+      if (s.y < -60) { syms[i] = mkSym(false); continue; }
+      drawSym(s, tt);
+    }
+    raf(frame);
+  }
+
+  function init() {
+    resize();
+    var i;
+    syms = []; dust = []; streaks = [];
+    for (i = 0; i < NS; i++) syms.push(mkSym(true));
+    for (i = 0; i < ND; i++) dust.push(mkDust(true));
+    for (i = 0; i < NK; i++) { var k = mkStreak(); k.wait = rnd(0, 5); streaks.push(k); }
+  }
+
+  init();
+  window.addEventListener('resize', function () { resize(); }, false);
+  document.addEventListener('visibilitychange', function () {
+    running = !document.hidden;
+    if (running) { frame.last = 0; raf(frame); }
+  }, false);
+  raf(frame);
+})();
+</script>
 </body>
 </html>
