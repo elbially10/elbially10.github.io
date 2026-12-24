@@ -140,14 +140,6 @@ body.pg-leaving { animation: pgFadeOut .28s ease both; }
   100% { box-shadow:0 0 0 rgba(79,224,168,0); }
 }
 
-/* ---------- changelog + share/QR box (homepage) ---------- */
-.changelog { max-width:720px; margin:0 auto 28px; padding:22px 24px; border-radius:18px; background:rgba(10,22,46,.5); border:1px solid rgba(120,170,255,.18); }
-.changelog h2 { margin:0 0 14px; font-size:19px; color:#eaf5ff; }
-.changelog ul { margin:0; padding:0; list-style:none; }
-.changelog li { position:relative; padding:8px 0 8px 22px; color:#c8d6ee; font-size:14.5px; line-height:1.5; border-top:1px solid rgba(120,170,255,.1); }
-.changelog li:first-child { border-top:none; }
-.changelog li:before { content:"●"; position:absolute; left:0; top:9px; color:#4fe0a8; font-size:10px; }
-.changelog .cl-date { color:#5fb0ff; font-weight:700; margin-inline-end:6px; }
 
 .share-box { max-width:720px; margin:0 auto 10px; padding:18px 22px; border-radius:18px; background:rgba(10,22,46,.5); border:1px solid rgba(120,170,255,.18); display:flex; align-items:center; gap:16px; flex-wrap:wrap; justify-content:center; }
 .share-box img { width:92px; height:92px; border-radius:10px; background:#fff; padding:6px; }
