@@ -2,10 +2,12 @@
 <html manifest="cache.manifest">
 <head>
 <title>PS4 6.72 FW GoldHEN Host by Mahmoud Elbialy</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../home.css">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <script src="jb.js"></script>
 </head>
-<body onload="if(localStorage.cached672=='yes')setTimeout(load_goldhen, 50);">
+<body class="legacy" onload="if(localStorage.cached672=='yes')setTimeout(load_goldhen, 50);">
+<canvas id="fx" aria-hidden="true"></canvas>
 <script>
 window.applicationCache.onprogress=function(a){document.getElementById("msgs").innerHTML="Installing Offline Cache: "+(Math.round(100*(a.loaded/a.total)))+"%"};
 window.applicationCache.oncached=function(){setTimeout(function(){document.getElementById("msgs").innerHTML="Cache Installed Successfully ✔";},1500);setTimeout(function(){document.getElementById("msgs").innerHTML="Now Close And Re-Open Your Browser ..."; },3500);localStorage.cached672="yes";};
@@ -30,6 +32,8 @@ setTimeout(jailbreak, 500);
 }
 </script>
 <footer class="site-credit">Designed by <strong>Mahmoud Elbialy</strong></footer>
+<script src="../fx.js"></script>
+<script src="../ui.js"></script>
 </body>
 </html>
 

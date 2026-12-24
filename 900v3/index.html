@@ -2,13 +2,15 @@
 <html>
 <head>
 <title>PS4 9.00 FW Host v3.0 by Mahmoud Elbialy | Automatic Exploitation</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../home.css">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <script src="int64.js"></script>
 <script src="rop.js"></script>
 <script src="kexploit.js"></script>
 <script src="webkit.js"></script>
 </head>
-<body onload="setTimeout(poc, 50);">
+<body class="legacy" onload="setTimeout(poc, 50);">
+<canvas id="fx" aria-hidden="true"></canvas>
 <script>
 if (window.applicationCache.status=='0'){window.location.replace("cache.html");}
 </script>
@@ -617,5 +619,7 @@ load_poc();
 }
 </script>
 <footer class="site-credit">Designed by <strong>Mahmoud Elbialy</strong></footer>
+<script src="../fx.js"></script>
+<script src="../ui.js"></script>
 </body>
 </html>

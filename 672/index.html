@@ -2,7 +2,8 @@
 <html manifest="cache.manifest">
 <head>
 <title>PS4 6.72 Host v3.0 by Mahmoud Elbialy</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../home.css">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <script>
 function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
 function DisplayCacheProgress(){setTimeout(function(){window.msgs.innerHTML="Cache Installed Successfully ✔";},1000);setTimeout(function(){window.msgs.innerHTML="Now Close And Re-Open Your Browser ...";},3000);}window.applicationCache.addEventListener("progress",DLProgress,false);window.applicationCache.oncached=function(e){DisplayCacheProgress();};window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
@@ -30,7 +31,8 @@ else {
 }
 </script>
 </head>
-<body>
+<body class="legacy">
+<canvas id="fx" aria-hidden="true"></canvas>
 <div id="menu">
 <h1 id=msgs class="page-title">PS4 6.72 FW Host v3.0 by Mahmoud Elbialy</h1>
 <hr>
@@ -481,5 +483,7 @@ loadScript1();
 }
 </script>
 <footer class="site-credit">Designed by <strong>Mahmoud Elbialy</strong></footer>
+<script src="../fx.js"></script>
+<script src="../ui.js"></script>
 </body>
 </html>

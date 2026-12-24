@@ -46,6 +46,25 @@
   </details>
 </section>
 
+<section class="changelog">
+  <h2>آخر التحديثات</h2>
+  <ul>
+    <li><span class="cl-date">ديسمبر 2026</span>تحديث GoldHEN لإصدار v2.4b18.14 على كل الفيرموير المدعوم.</li>
+    <li><span class="cl-date">ديسمبر 2026</span>تصميم جديد بالكامل للموقع مع خلفية متحركة وتحسين الاستقرار على متصفح الـ PS4.</li>
+    <li><span class="cl-date">ديسمبر 2026</span>توحيد شكل كل صفحات الفيرموير والكاش بنفس التصميم.</li>
+  </ul>
+</section>
+
+<section class="share-box">
+  <img id="qrImg" alt="QR code" width="92" height="92">
+  <div class="share-txt">
+    <b>شارك الموقع بسرعة</b>
+    امسح الكود أو انسخ اللينك وابعته لصحابك.
+    <br>
+    <span class="share-copy" id="copyLinkBtn">نسخ اللينك</span>
+  </div>
+</section>
+
 <footer class="foot">
   <div class="foot-line"></div>
   <div class="credit">Designed by <strong>Mahmoud Elbialy</strong></div>
@@ -208,5 +227,30 @@
   raf(frame);
 })();
 </script>
+<script>
+(function () {
+  try {
+    var url = window.location.href;
+    var qr = document.getElementById('qrImg');
+    if (qr) qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=' + encodeURIComponent(url);
+    var btn = document.getElementById('copyLinkBtn');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var ok = false;
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.focus(); ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {}
+        btn.textContent = ok ? 'اتنسخ! ✔' : url;
+        setTimeout(function () { btn.textContent = 'نسخ اللينك'; }, 2000);
+      }, false);
+    }
+  } catch (e) {}
+})();
+</script>
+<script src="ui.js"></script>
 </body>
 </html>

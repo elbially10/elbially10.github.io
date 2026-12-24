@@ -2,9 +2,11 @@
 <html manifest="cache.manifest">
 <head>
 <title>PS4 5.05 FW Host v2.5 by Mahmoud Elbialy</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../home.css">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 </head>
-<body>
+<body class="legacy">
+<canvas id="fx" aria-hidden="true"></canvas>
 <script>
 history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
 function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
@@ -19,5 +21,7 @@ window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Install
 <br>
 <h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Starting Cache Installation...</h1>
 <footer class="site-credit">Designed by <strong>Mahmoud Elbialy</strong></footer>
+<script src="../fx.js"></script>
+<script src="../ui.js"></script>
 </body>
 </html>

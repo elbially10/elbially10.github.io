@@ -2,10 +2,12 @@
 <html>
 <head>
 <title>PS4 5.05 FW Host v2.5 by Mahmoud Elbialy</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../home.css">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <script src="exploit.js"></script>
 </head>
-<body onload="setTimeout(exploit, 50);">
+<body class="legacy" onload="setTimeout(exploit, 50);">
+<canvas id="fx" aria-hidden="true"></canvas>
 <script>
 if (window.applicationCache.status=='0'){window.location.replace("cache.html");}
 </script>
@@ -359,5 +361,7 @@ document.body.appendChild(memoryEater);
 })();
 </script>
 <footer class="site-credit">Designed by <strong>Mahmoud Elbialy</strong></footer>
+<script src="../fx.js"></script>
+<script src="../ui.js"></script>
 </body>
 </html>
