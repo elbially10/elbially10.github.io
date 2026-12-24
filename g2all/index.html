@@ -19,7 +19,7 @@ function onScriptError() {
 
 if (!isPS4) {
     document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+        msgs.innerHTML = '<div class="ps4-friendly"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#5fb0ff" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9l4 3-4 3"/><path d="M13 15h3"/></svg><b>الصفحة دي لجهاز PS4 بس</b><span>افتح اللينك من متصفح جهاز الـ PS4 نفسه بفيرموير 5.05 أو من 7.00 إلى 14.02 عشان الصفحة تشتغل صح.</span></div>';
     });
 } else {
     if (window.applicationCache.status == '0') {

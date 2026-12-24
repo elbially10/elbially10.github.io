@@ -147,3 +147,34 @@ body.pg-leaving { animation: pgFadeOut .28s ease both; }
 .share-txt b { color:#eaf5ff; display:block; margin-bottom:6px; font-size:15px; }
 .share-copy { margin-top:8px; display:inline-block; padding:8px 16px; border-radius:10px; background:rgba(95,176,255,.15); border:1px solid rgba(95,176,255,.4); color:#eaf5ff; font-size:13px; cursor:pointer; }
 .share-copy:active { transform:scale(.97); }
+
+/* ---------- smart additions: fw-autodetect highlight, day theme, terminal log, spinner, achievement toast ---------- */
+.fw-detect-banner { max-width:640px; margin:10px auto 0; padding:10px 16px; border-radius:12px; background:rgba(79,224,168,.12); border:1px solid rgba(79,224,168,.4); color:#bdf5de; font-size:14px; text-align:center; }
+.fw-detect-banner.warn { background:rgba(255,214,107,.12); border-color:rgba(255,214,107,.4); color:#ffe9b3; }
+.fw.fw-highlight { border-color:#4fe0a8 !important; box-shadow:0 0 0 2px rgba(79,224,168,.35), 0 10px 30px rgba(79,224,168,.25) !important; animation: fwHighlightPulse 1.8s ease-in-out infinite; }
+@keyframes fwHighlightPulse { 0%,100% { box-shadow:0 0 0 2px rgba(79,224,168,.25), 0 10px 26px rgba(79,224,168,.18); } 50% { box-shadow:0 0 0 2px rgba(79,224,168,.55), 0 14px 34px rgba(79,224,168,.4); } }
+
+/* day theme variant (applied automatically ~6am-6pm local time) */
+html.theme-day body:before { background:linear-gradient(180deg, rgba(10,30,60,.55), rgba(10,30,60,.78)) !important; }
+html.theme-day body.legacy:before { background:linear-gradient(180deg, rgba(10,30,60,.6), rgba(10,30,60,.82)) !important; }
+html.theme-day .eyebrow, html.theme-day .subtitle { color:#dce9ff; }
+
+/* terminal-style live log */
+.term-log { max-width:520px; margin:14px auto 0; padding:12px 16px; border-radius:10px; background:rgba(4,10,22,.72); border:1px solid rgba(95,176,255,.25); font-family:"Courier New",monospace; font-size:12.5px; line-height:1.7; color:#7be3a8; text-align:left; direction:ltr; max-height:140px; overflow:hidden; }
+.term-log .tl-line:before { content:"> "; color:#5fb0ff; }
+.term-log .tl-line { opacity:0; animation: tlFade .3s ease forwards; }
+@keyframes tlFade { from { opacity:0; transform:translateY(3px); } to { opacity:1; transform:translateY(0); } }
+
+/* decorative loading ring */
+.load-ring { width:46px; height:46px; margin:16px auto 0; border-radius:50%; border:3px solid rgba(95,176,255,.18); border-top-color:#5fb0ff; animation: ringSpin 1s linear infinite; }
+@keyframes ringSpin { to { transform:rotate(360deg); } }
+
+/* achievement toast */
+.ach-toast { position:fixed; left:50%; bottom:26px; transform:translate(-50%, 140%); z-index:50; padding:14px 22px; border-radius:14px; background:linear-gradient(135deg, rgba(79,224,168,.95), rgba(95,176,255,.95)); color:#06241a; font-weight:700; font-size:15px; box-shadow:0 14px 34px rgba(0,0,0,.4); transition:transform .45s cubic-bezier(.2,.9,.2,1); max-width:88%; text-align:center; }
+.ach-toast.show { transform:translate(-50%, 0); }
+
+/* friendly non-PS4 message block */
+.ps4-friendly { max-width:420px; margin:0 auto; text-align:center; }
+.ps4-friendly svg { display:block; margin:0 auto 14px; }
+.ps4-friendly b { display:block; font-size:19px; margin-bottom:6px; color:#eaf5ff; }
+.ps4-friendly span { display:block; font-size:14px; color:#a9bfdf; line-height:1.6; }
