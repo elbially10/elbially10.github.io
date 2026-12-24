@@ -14,7 +14,7 @@ a { color:inherit; text-decoration:none; }
 .eyebrow { color:#8bc9ff; font-size:12px; font-weight:800; letter-spacing:5px; }
 .eyebrow .dot { display:inline-block; width:6px; height:6px; margin:0 14px; border-radius:50%; background:#4fb0ff; vertical-align:middle;
   -webkit-box-shadow:0 0 10px #2f9bff; box-shadow:0 0 10px #2f9bff; -webkit-animation:blink 1.8s ease-in-out infinite; animation:blink 1.8s ease-in-out infinite; }
-.title { margin:14px 0 6px; font-size:54px; line-height:1.15; font-weight:800; letter-spacing:1px; min-height:1.15em;
+.title { margin:14px 0 6px; font-size:54px; line-height:1.15; font-weight:800; letter-spacing:1px; min-height:3.6em;
   color:#fff; background:-webkit-linear-gradient(top,#ffffff,#9fd2ff 60%,#4d9bff); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
   text-shadow:none; -webkit-filter:drop-shadow(0 0 16px rgba(30,130,255,.65)); filter:drop-shadow(0 0 16px rgba(30,130,255,.65)); }
 .subtitle { margin:0; color:#d4e8ff; font-size:18px; text-shadow:0 2px 8px #000; }
