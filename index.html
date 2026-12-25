@@ -6,6 +6,12 @@
 <title>PS4 Exploit Host</title>
 <link rel="stylesheet" href="home.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+(function () { try {
+  var sk = localStorage.getItem('ps4_skin');
+  if (sk) document.documentElement.setAttribute('data-skin', sk);
+} catch (e) {} })();
+</script>
 </head>
 <body class="home-page">
 
@@ -17,6 +23,12 @@
   <p class="subtitle">Choose your firmware to continue</p>
   <p class="updated">Last updated: December 2026 &mdash; GoldHEN 2.4b18.14</p>
   <p id="fwDetectBanner" class="fw-detect-banner" style="display:none;"></p>
+  <div class="skin-pick" id="skinPick">
+    <span class="skin-label">المظهر:</span>
+    <button type="button" class="skin-dot skin-blue" data-skin="blue" title="أزرق كلاسيكي" aria-label="أزرق"></button>
+    <button type="button" class="skin-dot skin-red" data-skin="red" title="أحمر" aria-label="أحمر"></button>
+    <button type="button" class="skin-dot skin-green" data-skin="green" title="أخضر" aria-label="أخضر"></button>
+  </div>
 </header>
 
 <main id="menu" class="panel">
@@ -45,6 +57,11 @@
     <summary>طالعلي "Error Installing Cache"، أعمل ايه؟</summary>
     <p>اقفل المتصفح تمامًا من زرار PS بعد ما تمسح بيانات المتصفح (Settings &gt; Application Saved Data Management &gt; Saved Data in System Storage &gt; Web Browser)، وجرب تاني.</p>
   </details>
+</section>
+
+<section class="wizard" id="wizardBox">
+  <h2>مش عارف تحل مشكلتك؟ جرب المساعد السريع</h2>
+  <div id="wizStage"></div>
 </section>
 
 <section class="share-box">
@@ -102,7 +119,9 @@
             function (f) { return setTimeout(function () { f(new Date().getTime()); }, 33); };
 
   var small = (window.innerWidth || 1000) < 700;
-  var COLORS = ['#4fe0a8', '#ff5d73', '#5fb0ff', '#ff94d4'];   /* triangle, circle, cross, square */
+  var _skinPal = { blue:['#4fe0a8','#ff5d73','#5fb0ff','#ff94d4'], red:['#ff5d73','#ff9b54','#ff2e55','#ffd166'], green:['#4fe0a8','#8dff9e','#22c55e','#bbf7d0'] };
+  var _skinNow = 'blue'; try { _skinNow = localStorage.getItem('ps4_skin') || 'blue'; } catch (eSk) {}
+  var COLORS = _skinPal[_skinNow] || _skinPal.blue;
   var syms = [], dust = [], streaks = [];
   var NS = small ? 9 : 16, ND = small ? 34 : 70, NK = 3;
 
@@ -268,6 +287,110 @@
       }, false);
     }
   } catch (e) {}
+})();
+</script>
+<script>
+(function () {
+  /* ---- skin picker ---- */
+  try {
+    var SKIN_KEY = 'ps4_skin';
+    var cur = 'blue';
+    try { cur = localStorage.getItem(SKIN_KEY) || 'blue'; } catch (e0) {}
+    var dots = document.querySelectorAll('.skin-dot');
+    for (var i = 0; i < dots.length; i++) {
+      if (dots[i].getAttribute('data-skin') === cur) dots[i].className += ' active';
+      dots[i].addEventListener('click', function () {
+        var sk = this.getAttribute('data-skin');
+        try { localStorage.setItem(SKIN_KEY, sk); } catch (e1) {}
+        window.location.reload();
+      }, false);
+    }
+  } catch (eSkin) {}
+
+  /* ---- easter egg: tap the title 5 times fast ---- */
+  try {
+    var titleEl = document.querySelector('.title');
+    var taps = 0, tapTimer = null;
+    if (titleEl) {
+      titleEl.addEventListener('click', function () {
+        taps++;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(function () { taps = 0; }, 1400);
+        if (taps >= 5) {
+          taps = 0;
+          launchConfetti();
+          showEggToast();
+        }
+      }, false);
+    }
+    function showEggToast() {
+      var t = document.createElement('div');
+      t.className = 'ach-toast';
+      t.textContent = '\uD83C\uDFAE \u0644\u0642\u064a\u062a \u0627\u0644\u0633\u0631! \u0635\u0646\u0639 \u0628\u062d\u0628 \u2014 Mahmoud Elbialy';
+      document.body.appendChild(t);
+      setTimeout(function () { t.className += ' show'; }, 30);
+      setTimeout(function () {
+        t.className = t.className.replace(' show', '');
+        setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 500);
+      }, 3200);
+    }
+    function launchConfetti() {
+      var colors = ['#4fe0a8', '#ff5d73', '#5fb0ff', '#ff94d4', '#ffd166'];
+      for (var i2 = 0; i2 < 44; i2++) {
+        var b = document.createElement('div');
+        b.className = 'egg-bit';
+        var w = 5 + Math.random() * 6;
+        b.style.width = w + 'px';
+        b.style.height = (w * 1.6) + 'px';
+        b.style.left = (Math.random() * 100) + 'vw';
+        b.style.background = colors[Math.floor(Math.random() * colors.length)];
+        var dur = 1.6 + Math.random() * 1.2;
+        b.style.animationDuration = dur + 's';
+        document.body.appendChild(b);
+        (function (el, d) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, d * 1000 + 100); })(b, dur);
+      }
+    }
+  } catch (eEgg) {}
+
+  /* ---- troubleshooting wizard ---- */
+  try {
+    var WIZ = {
+      root: {
+        q: 'طالعلك إيه بالظبط؟',
+        opts: [
+          { t: 'طالعلي "Error Installing Cache"', to: 'errcache' },
+          { t: 'دوست على الزرار ومفيش حاجة بتحصل', to: 'noresponse' },
+          { t: 'الموقع مش بيفتح خالص / بيطلع فاضي', to: 'blank' },
+          { t: 'فيرموير جهازي مش موجود في القايمة', to: 'nofw' },
+          { t: 'حاجة تانية', to: 'other' }
+        ]
+      },
+      errcache: { a: 'امسح بيانات المتصفح من Settings &gt; Application Saved Data Management &gt; Saved Data in System Storage &gt; Web Browser، اقفل المتصفح تمامًا من زرار PS، وبعدين جرب تاني. لو استمرت المشكلة تأكد إنك بتفتح اللينك الصح للفيرموير بتاعك.' },
+      noresponse: { a: 'استنى ثانيتين، أول ضغطة بتحمّل الصفحة بس وممكن تحتاج ضغطة تانية. لو استمرت المشكلة امسح الكاش القديم من إعدادات المتصفح وجرب من الأول.' },
+      blank: { a: 'تأكد إن اتصال النت شغال على جهاز الـ PS4، وإنك كاتب اللينك صح بالظبط من غير مسافات أو حروف زيادة.' },
+      nofw: { a: 'ابعتلي رقم الفيرموير بتاعك على الواتساب في الفوتر وهحاول أضيفله دعم في أقرب وقت.' },
+      other: { a: 'ابعتلي تفاصيل المشكلة بالظبط على الواتساب أو الفيسبوك الموجودين في الفوتر وهساعدك خطوة بخطوة.' }
+    };
+    var stage = document.getElementById('wizStage');
+    function renderRoot() {
+      var html = '<p class="wiz-q">' + WIZ.root.q + '</p>';
+      for (var i3 = 0; i3 < WIZ.root.opts.length; i3++) {
+        html += '<button type="button" class="wiz-opt" data-to="' + WIZ.root.opts[i3].to + '">' + WIZ.root.opts[i3].t + '</button>';
+      }
+      stage.innerHTML = html;
+      var btns = stage.querySelectorAll('.wiz-opt');
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].addEventListener('click', function () { renderAnswer(this.getAttribute('data-to')); }, false);
+      }
+    }
+    function renderAnswer(key) {
+      var node = WIZ[key];
+      if (!node) { renderRoot(); return; }
+      stage.innerHTML = '<p class="wiz-ans">' + node.a + '</p><span class="wiz-back" id="wizBack">&larr; رجوع لقائمة الأسئلة</span>';
+      document.getElementById('wizBack').addEventListener('click', renderRoot, false);
+    }
+    if (stage) renderRoot();
+  } catch (eWiz) {}
 })();
 </script>
 <script src="ui.js"></script>

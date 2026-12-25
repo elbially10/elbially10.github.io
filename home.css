@@ -178,3 +178,43 @@ html.theme-day .eyebrow, html.theme-day .subtitle { color:#dce9ff; }
 .ps4-friendly svg { display:block; margin:0 auto 14px; }
 .ps4-friendly b { display:block; font-size:19px; margin-bottom:6px; color:#eaf5ff; }
 .ps4-friendly span { display:block; font-size:14px; color:#a9bfdf; line-height:1.6; }
+
+/* ---------- skin picker ---------- */
+.skin-pick { margin-top:14px; display:flex; align-items:center; justify-content:center; gap:10px; }
+.skin-label { font-size:13px; color:#9fb3cf; }
+.skin-dot { width:22px; height:22px; border-radius:50%; border:2px solid rgba(255,255,255,.35); cursor:pointer; padding:0; -webkit-tap-highlight-color:transparent; }
+.skin-dot.skin-blue { background:linear-gradient(135deg,#5fb0ff,#1d78f5); }
+.skin-dot.skin-red { background:linear-gradient(135deg,#ff9b54,#ff2e55); }
+.skin-dot.skin-green { background:linear-gradient(135deg,#8dff9e,#19c57a); }
+.skin-dot.active { border-color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.18); }
+
+/* red skin overrides */
+html[data-skin="red"] .title { background:-webkit-linear-gradient(top,#fff,#ffb4bd 60%,#ff4d6d) !important; -webkit-background-clip:text !important; -webkit-text-fill-color:transparent !important; }
+html[data-skin="red"] .fw-main { background:-webkit-linear-gradient(315deg,#ff4d6d,#8a0f24) !important; background:linear-gradient(135deg,#ff4d6d,#8a0f24) !important; }
+html[data-skin="red"] .badge { background:#d9344f !important; }
+html[data-skin="red"] body:before, html[data-skin="red"] body.legacy:before { background:linear-gradient(180deg, rgba(40,4,10,.62), rgba(10,2,4,.9)) !important; }
+html[data-skin="red"] body { background-color:#140305 !important; }
+html[data-skin="red"] .fw-highlight { border-color:#ff4d6d !important; box-shadow:0 0 0 2px rgba(255,77,109,.35), 0 10px 30px rgba(255,77,109,.25) !important; }
+html[data-skin="red"] .fw:hover, html[data-skin="red"] .fw:focus { border-color:#ff4d6d; }
+
+/* green skin overrides */
+html[data-skin="green"] .title { background:-webkit-linear-gradient(top,#fff,#b9ffda 60%,#19c57a) !important; -webkit-background-clip:text !important; -webkit-text-fill-color:transparent !important; }
+html[data-skin="green"] .fw-main { background:-webkit-linear-gradient(315deg,#19c57a,#07502f) !important; background:linear-gradient(135deg,#19c57a,#07502f) !important; }
+html[data-skin="green"] .badge { background:#0c7a46 !important; }
+html[data-skin="green"] body:before, html[data-skin="green"] body.legacy:before { background:linear-gradient(180deg, rgba(3,30,20,.62), rgba(2,10,8,.9)) !important; }
+html[data-skin="green"] body { background-color:#021008 !important; }
+html[data-skin="green"] .fw-highlight { border-color:#19c57a !important; }
+html[data-skin="green"] .fw:hover, html[data-skin="green"] .fw:focus { border-color:#19c57a; }
+
+/* ---------- troubleshooting wizard ---------- */
+.wizard { max-width:640px; margin:0 auto 28px; padding:22px 24px; border-radius:18px; background:rgba(10,22,46,.5); border:1px solid rgba(120,170,255,.18); }
+.wizard h2 { margin:0 0 14px; font-size:19px; color:#eaf5ff; }
+.wiz-q { color:#c8d6ee; font-size:14.5px; margin:0 0 12px; }
+.wiz-opt { display:block; width:100%; text-align:right; margin:8px 0; padding:12px 16px; border-radius:12px; background:rgba(20,36,66,.65); border:1px solid rgba(120,170,255,.25); color:#eaf5ff; font-size:14px; cursor:pointer; }
+.wiz-opt:hover, .wiz-opt:focus { border-color:#5fb0ff; }
+.wiz-ans { color:#bdf5de; font-size:14.5px; line-height:1.7; background:rgba(79,224,168,.08); border:1px solid rgba(79,224,168,.25); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+.wiz-back { display:inline-block; margin-top:4px; color:#5fb0ff; font-size:13.5px; cursor:pointer; text-decoration:underline; }
+
+/* ---------- easter egg confetti ---------- */
+.egg-bit { position:fixed; top:-12px; z-index:60; pointer-events:none; border-radius:2px; animation: eggFall linear forwards; }
+@keyframes eggFall { to { transform:translateY(110vh) rotate(540deg); opacity:.2; } }

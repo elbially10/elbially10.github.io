@@ -2,6 +2,12 @@
 (function () {
   try { document.documentElement.className += ' pg-fade'; } catch (e) {}
 
+  /* persisted color skin (blue/red/green) */
+  try {
+    var sk = localStorage.getItem('ps4_skin');
+    if (sk) document.documentElement.setAttribute('data-skin', sk);
+  } catch (eSkin0) {}
+
   /* day/night theme (local device clock) */
   try {
     var hr = new Date().getHours();

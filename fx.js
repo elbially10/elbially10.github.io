@@ -8,7 +8,9 @@
             function (f) { return setTimeout(function () { f(new Date().getTime()); }, 33); };
 
   var small = (window.innerWidth || 1000) < 700;
-  var COLORS = ['#4fe0a8', '#ff5d73', '#5fb0ff', '#ff94d4'];
+  var _skinPal = { blue:['#4fe0a8','#ff5d73','#5fb0ff','#ff94d4'], red:['#ff5d73','#ff9b54','#ff2e55','#ffd166'], green:['#4fe0a8','#8dff9e','#22c55e','#bbf7d0'] };
+  var _skinNow = 'blue'; try { _skinNow = localStorage.getItem('ps4_skin') || 'blue'; } catch (eSk) {}
+  var COLORS = _skinPal[_skinNow] || _skinPal.blue;
   var syms = [], dust = [], streaks = [];
   var NS = small ? 9 : 16, ND = small ? 34 : 70, NK = 3;
 
